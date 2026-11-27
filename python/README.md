@@ -44,5 +44,6 @@ print(f"truth {m @ Theta @ x:.3f}")
 | `interaction_loading`, `vec` | loadings of targets |
 | `simulate_stream`, `Stream`, `run`, `low_rank_truth` | simulated rounds |
 
-Documentation: <https://kxu-stat.github.io/lowrankbandit/>. A complete script: `examples/quickstart.py`.
+Documentation and worked examples: <https://kxu-stat.github.io/lowrankbandit/>. A complete script:
+`examples/quickstart.py`.
 Tests: `pip install -e ".[test]"`, then `pytest tests`.

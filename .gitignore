@@ -24,4 +24,5 @@ reproduction/*/*.e[0-9]*
 
 # documentation builds
 site/
+.cache/
 R/docs/

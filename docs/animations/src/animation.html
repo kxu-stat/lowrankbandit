@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- One animation, drawn by stage.js and the scenes of NAME.js, for NAME one of greedy_overview, greedy,
+     two_track_overview and two_track.  Open animation.html?NAME through a local web server started in docs/
+     (python -m http.server), or let render.py capture the frames. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>lowrankbandit animation</title>
+<style>
+  html, body { margin: 0; background: #ffffff; }
+  svg { display: block; width: 1280px; height: 720px; font-family: Roboto, sans-serif; }
+</style>
+</head>
+<body>
+<svg id="stage" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="stage.js"></script>
+<script>
+  const which = location.search.slice(1) || "greedy";
+  fetch("../../assets/demo_data.json").then((r) => r.json()).then((data) => {
+    window.DATA = data;
+    const script = document.createElement("script");
+    script.src = which + ".js";
+    script.onload = () => {
+      window.ready = true;                                   // render.py waits for this, then calls render(t)
+      if (!navigator.webdriver) {                            // in a browser: play in a loop
+        const start = performance.now();
+        (function tick(now) {
+          render(((now - start) / 1000) % DURATION());
+          requestAnimationFrame(tick);
+        })(start);
+      }
+    };
+    document.body.appendChild(script);
+  });
+</script>
+</body>
+</html>

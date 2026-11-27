@@ -2,6 +2,7 @@
 
 Every tuning rule has the form given by the theory, with a fixed constant or one chosen by cross-validation inside
 the run, so the defaults need no tuning by the user. The arguments are the same in Python and R.
+[Practical guidance](practice.md) shows what changing each setting does on an example.
 
 ## Data collection (`GreedyPolicy`, `TwoTrackPolicy`)
 
@@ -47,18 +48,3 @@ Each track's \(n_{\rm tr}\) rounds are split: the first \(n_0\) give the prelimi
 - a number of rounds between 2 and \(n_{\rm tr} - 2\).
 
 With `rank="gic"`, \(p_T\) is not known in advance, so `n0` must be `"equal"` or a number.
-
-## Python and R
-
-The two packages have the same defaults and, given the same rounds and the same exploration arms, return the same
-numbers. The tests check this on six shared cases (Gaussian and binomial rewards, with and without main effects,
-square and rectangular \(\Theta\), fixed and cross-validated penalty), comparing the arms chosen in every round, the
-cross-validation choices, the estimates and the standard errors.
-
-Two differences in use:
-
-- Arms are numbered from 0 in Python and from 1 in R.
-- Random numbers. In Python, the policies and `simulate_stream` take a `seed` and `low_rank_truth` an `rng`, each
-  feeding its own NumPy generator. In R these functions draw from R's generator, which `set.seed` fixes (the
-  policies' `seed` argument calls `set.seed`). The same seed therefore gives different streams and exploration arms
-  in the two languages; pass the same stream and `explore_arms` to compare them.

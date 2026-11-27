@@ -2,7 +2,9 @@ url: https://kxu-stat.github.io/lowrankbandit/R/
 
 template:
   bootstrap: 5
-  bootswatch: flatly
+  bslib:
+    primary: "#800000"
+    link-color: "#800000"
 
 navbar:
   structure:

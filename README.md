@@ -104,8 +104,10 @@ chosen arm, and pass its reward to `observe`.
 
 ## Documentation
 
-<https://kxu-stat.github.io/lowrankbandit/>: the algorithms step by step, the settings and their defaults, and the
-function reference for Python and R.
+<https://kxu-stat.github.io/lowrankbandit/>: the workflow of an analysis, the algorithms and the reason behind each
+of their steps, worked examples that also run on Colab, the settings and their defaults, the function reference
+for Python and R, and a page for statisticians on why the usual debiased estimator does not apply to greedily
+collected data.
 
 ## Reproducing the paper
 

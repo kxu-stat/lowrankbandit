@@ -45,4 +45,5 @@ cat(sprintf("estimate %.3f, 95%% interval [%.3f, %.3f]\ntruth %.3f\n",
 | `interaction_loading()`, `vec()` | loadings of targets |
 | `simulate_stream()`, `stream()`, `run()`, `low_rank_truth()` | simulated rounds |
 
-Documentation: <https://kxu-stat.github.io/lowrankbandit/>. A complete script: `inst/examples/quickstart.R`.
+Documentation and worked examples: <https://kxu-stat.github.io/lowrankbandit/>. Complete scripts:
+`inst/examples/`.

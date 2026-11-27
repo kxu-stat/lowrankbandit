@@ -1,24 +1,7 @@
 # Getting started
 
-## Installation
-
-=== "Python"
-
-    ```bash
-    pip install "git+https://github.com/kxu-stat/lowrankbandit.git#subdirectory=python"
-    ```
-
-    Python 3.11 or later, with numpy and scipy.
-
-=== "R"
-
-    ```r
-    # install.packages("remotes")
-    remotes::install_github("kxu-stat/lowrankbandit", subdir = "R")
-    ```
-
-    R 4.0 or later, with Rcpp and RcppEigen. The solvers are in C++, compiled at installation, which needs Rtools on
-    Windows and the Xcode command line tools on macOS.
+The package is installed with one command, given on the [Install](install.md) page. This page runs both
+algorithms on a simulated ad platform.
 
 ## Choosing arms: Algorithm 1
 
@@ -143,7 +126,7 @@ interaction effect \(m^\top \Theta^* x\) of a new ad \(m\) on a new user \(x\).
 For each target, the result holds `estimate`, `se` and the ends `lower` and `upper` of the 95% confidence interval
 (CI), and the quantities behind them: the split `n0`, and each fold's estimate and standard error. The R example
 draws its own stream from R's random numbers, so its numbers differ from those shown; given the same stream and
-exploration arms, the two languages agree (see [Settings](settings.md#python-and-r)).
+exploration arms, the two languages agree (see [Python and R](guide/python-and-r.md)).
 
 !!! warning "Use data collected by the two-track policy"
 
@@ -153,7 +136,8 @@ exploration arms, the two languages agree (see [Settings](settings.md#python-and
 ## Binary rewards
 
 For clicks, set `family="binomial"` (and `trials` for counts out of several trials). The reward model is then
-logistic, and the domain of the estimator is bounded by default; see [Settings](settings.md).
+logistic, and the domain of the estimator is bounded by default (see [Settings](guide/settings.md)). The
+[binary clicks example](examples/binary_clicks.ipynb) runs a complete analysis.
 
 === "Python"
 
@@ -172,9 +156,11 @@ logistic, and the domain of the estimator is bounded by default; see [Settings](
 With `main_effects=True` the model adds the main effects of the arm and context features,
 \(m^\top\theta_m + x^\top\theta_x\); with `n_covariates=q`, a further \(q\) covariates per arm, passed to `choose` as
 `covariates`. Both are unpenalized. Their coefficients come first in the parameter, so a target that involves only
-the interaction is built with `interaction_loading(A_Theta, data["p0"])`, `p0` being their number.
+the interaction is built with `interaction_loading(A_Theta, data["p0"])`, `p0` being their number. The
+[main effects example](examples/main_effects.ipynb) shows the model and its targets.
 
-## Complete scripts
+## Where next
 
-`python/examples/quickstart.py` and `R/inst/examples/quickstart.R` run the whole workflow, including every choice of
-`n0`.
+- [Workflow](workflow.md): the steps of an analysis in order, from your own rounds to an interval.
+- [User guide](guide/index.md): what the two algorithms compute, and why.
+- [Examples](examples/index.md): complete analyses, which also run on Colab.

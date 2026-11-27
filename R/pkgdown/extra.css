@@ -1,0 +1,41 @@
+/* The R reference follows the look of the documentation site: white page, Roboto, one accent color. */
+
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;1,400&family=Roboto+Mono&display=swap");
+
+:root {
+  --bs-body-font-family: Roboto, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --bs-font-monospace: "Roboto Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --bs-body-color: #000000;
+}
+
+h1, h2, h3, h4, h5,
+.navbar-brand {
+  font-weight: 300;
+}
+
+strong, b, dt {
+  font-weight: 500;
+}
+
+/* a flat white navigation bar with a hairline, as on the documentation site */
+.navbar {
+  background-color: #ffffff !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: none;
+}
+
+.navbar .nav-link,
+.navbar .navbar-brand {
+  color: #000000;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active,
+.navbar .nav-item.active > .nav-link {
+  color: #800000;
+  background: none;
+}
+
+footer {
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
