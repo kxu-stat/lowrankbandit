@@ -8,13 +8,31 @@ copyright: Copyright &copy; 2026 Ke Xu, Yuefeng Han and Zifeng Zhao
 nav:
   - Home: index.md
   - Getting started: getting-started.md
-  - How it works: how-it-works.md
-  - Settings: settings.md
+  - Installation: install.md
+  - Workflow: workflow.md
+  - User guide:
+      - guide/index.md
+      - The model: guide/model.md
+      - "Algorithm 1: choosing arms": guide/greedy.md
+      - "Algorithm 2: inference": guide/inference.md
+      - Targets and loadings: guide/targets.md
+      - Practical guidance: guide/practice.md
+      - Settings: guide/settings.md
+      - Python and R: guide/python-and-r.md
+      - For statisticians: guide/statisticians.md
+  - Examples:
+      - examples/index.md
+      - An ad platform: examples/ad_platform.ipynb
+      - Binary clicks: examples/binary_clicks.ipynb
+      - Main effects and covariates: examples/main_effects.ipynb
+      - Regret against baselines: examples/regret_baselines.ipynb
+      - "Case study: MIND": examples/mind.md
   - Reference:
       - Python: reference/python.md
       - R: https://kxu-stat.github.io/lowrankbandit/R/reference/
   - Reproducing the paper: reproducing.md
   - Citation: citation.md
+  - Release notes: release-notes.md
 
 theme:
   name: material
@@ -47,7 +65,7 @@ theme:
 exclude_docs: |
   requirements.txt
   animations/*.tex
-  animations/*.py
+  *.py
 
 markdown_extensions:
   - admonition
@@ -68,12 +86,21 @@ markdown_extensions:
   - pymdownx.tabbed:
       alternate_style: true
 
+extra_css:
+  - stylesheets/extra.css
+
 extra_javascript:
   - javascripts/mathjax.js
+  - javascripts/demo.js
+  - javascripts/settings.js
+  - javascripts/ties.js
   - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js
 
 plugins:
   - search
+  - mkdocs-jupyter:
+      include: ["*.ipynb"]
+      execute: false
   - mkdocstrings:
       handlers:
         python:
