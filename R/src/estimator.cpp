@@ -29,7 +29,11 @@ static VectorXd prox(const VectorXd& u, double step, double lam, int d1, int d2,
                      const VectorXi& sizes) {
   int p0 = u.size() - d1 * d2;
   Eigen::Map<const MatrixXd> Theta(u.data() + p0, d1, d2);
+#if EIGEN_MAJOR_VERSION >= 5  // Eigen 5 (RcppEigen >= 0.5) takes the options as a template parameter
+  Eigen::BDCSVD<MatrixXd, Eigen::ComputeThinU | Eigen::ComputeThinV> svd(Theta);
+#else                         // Eigen 3 takes them as an argument
   Eigen::BDCSVD<MatrixXd> svd(Theta, Eigen::ComputeThinU | Eigen::ComputeThinV);
+#endif
   VectorXd sv = (svd.singularValues().array() - step * lam).max(0.0).matrix();
   if (radius.size() > 0) {
     double RT = radius(radius.size() - 1);

@@ -17,7 +17,7 @@ stream(
 )
 }
 \arguments{
-\item{arms}{The n x K x d1 array of the candidates' features m_{t,a}.}
+\item{arms}{The n x K x d1 array of the candidates' features m_\{t,a\}.}
 
 \item{contexts}{The n x d2 matrix of the contexts x_t.}
 
@@ -29,7 +29,7 @@ stream(
 
 \item{noise}{Gaussian family: the n noise values, y = <z, theta> + noise_t.}
 
-\item{uniforms}{Binomial family: n x trials uniform numbers, y = #{k : uniforms_{t,k} < sigmoid(<z, theta>)}.}
+\item{uniforms}{Binomial family: n x trials uniform numbers, y = #\{k : uniforms_\{t,k\} < sigmoid(<z, theta>)\}.}
 
 \item{covariates}{The n x K x q array of further covariates, or NULL.}
 

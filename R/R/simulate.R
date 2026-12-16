@@ -9,13 +9,13 @@
 #'
 #' The rounds are fixed in advance, so that several policies can be run on the same data.
 #'
-#' @param arms The n x K x d1 array of the candidates' features m_{t,a}.
+#' @param arms The n x K x d1 array of the candidates' features m_\{t,a\}.
 #' @param contexts The n x d2 matrix of the contexts x_t.
 #' @param theta The true parameter: main effects first, then vec(Theta*).
 #' @param family The reward model, \code{"gaussian"} or \code{"binomial"}.
 #' @param trials The number of trials of the binomial family.
 #' @param noise Gaussian family: the n noise values, y = <z, theta> + noise_t.
-#' @param uniforms Binomial family: n x trials uniform numbers, y = #{k : uniforms_{t,k} < sigmoid(<z, theta>)}.
+#' @param uniforms Binomial family: n x trials uniform numbers, y = #\{k : uniforms_\{t,k\} < sigmoid(<z, theta>)\}.
 #' @param covariates The n x K x q array of further covariates, or NULL.
 #' @param main_effects Whether theta contains the main effects (m, x), after the covariates' coefficients.
 #' @return A stream: a list with the functions \code{rows(t)}, \code{means(t)}, \code{reward(t, a)} and
